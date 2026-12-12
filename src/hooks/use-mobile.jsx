@@ -1,20 +1,25 @@
 import * as React from "react"
 
-// Keep tablet styling for touch devices, but don't collapse a resizable desktop
-// window (including the Electron app) into the phone layout.
-const MOBILE_BREAKPOINT = 768
+// Narrow desktop windows should retain the desktop studio. Touch tablets still
+// receive the tablet/mobile layout up to the wider tablet breakpoint.
+const PHONE_BREAKPOINT = 768
+const TABLET_BREAKPOINT = 1024
 
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState(
-    () => (typeof window !== 'undefined' ? window.innerWidth <= MOBILE_BREAKPOINT : false)
-  )
+  const [isMobile, setIsMobile] = React.useState(() => {
+    if (typeof window === 'undefined') return false
+    const touch = window.matchMedia('(pointer: coarse) and (hover: none)').matches
+    return window.innerWidth <= PHONE_BREAKPOINT || (touch && window.innerWidth <= TABLET_BREAKPOINT)
+  })
 
   React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT}px)`)
-    const onChange = () => setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT)
-    mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT)
-    return () => mql.removeEventListener("change", onChange)
+    const update = () => {
+      const touch = window.matchMedia('(pointer: coarse) and (hover: none)').matches
+      setIsMobile(window.innerWidth <= PHONE_BREAKPOINT || (touch && window.innerWidth <= TABLET_BREAKPOINT))
+    }
+    window.addEventListener('resize', update)
+    update()
+    return () => window.removeEventListener('resize', update)
   }, [])
 
   return !!isMobile
