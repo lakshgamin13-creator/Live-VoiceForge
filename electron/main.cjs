@@ -24,7 +24,11 @@ function createWindow() {
       if (url.startsWith('https://')) shell.openExternal(url);
     }
   });
-  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+
+  // electron-builder copies the Vite output to resources/dist.
+  // Keeping the renderer outside app.asar avoids archive path issues on Windows.
+  const rendererEntry = path.join(process.resourcesPath, 'dist', 'index.html');
+  win.loadFile(rendererEntry);
 }
 
 app.whenReady().then(() => {
