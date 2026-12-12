@@ -17,6 +17,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_BASE44_APP_ID: 6a6b748d5031dd3cdd003811
+          VITE_BASE44_APP_BASE_URL: https://live-voice-forger-real-time-voice-changer.base44.app
+          VITE_BASE44_SERVER_URL: https://base44.app
       - run: npm run desktop:win
       - uses: actions/upload-artifact@v4
         with:

@@ -16,7 +16,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm ls @capacitor/ios
+      - run: sudo gem install cocoapods
       - run: npm run build
+        env:
+          VITE_BASE44_APP_ID: 6a6b748d5031dd3cdd003811
+          VITE_BASE44_APP_BASE_URL: https://live-voice-forger-real-time-voice-changer.base44.app
+          VITE_BASE44_SERVER_URL: https://base44.app
       - run: npx cap add ios
       - run: node scripts/prepare-native.mjs
       - run: npx cap sync ios

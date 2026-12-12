@@ -1,8 +1,8 @@
 import { readdir, writeFile } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("../dist/", import.meta.url);
-const rootPath = root.pathname;
+const rootPath = fileURLToPath(new URL("../dist/", import.meta.url));
 const files = [];
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
