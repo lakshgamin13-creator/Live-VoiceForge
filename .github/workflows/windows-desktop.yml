@@ -28,6 +28,21 @@ jobs:
           if (!(Test-Path "release/win-unpacked/resources/dist/index.html")) {
             throw "Packaged renderer missing: resources/dist/index.html"
           }
+      - name: Smoke-test the actual Windows installer
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem "release/*.exe" | Where-Object { $_.Name -notmatch "__uninstaller" } | Select-Object -First 1).FullName
+          if (!$installer) { throw "Windows installer EXE was not produced." }
+          $installDir = Join-Path $env:RUNNER_TEMP "LiveVoiceForgeInstallTest"
+          if (Test-Path $installDir) { Remove-Item $installDir -Recurse -Force }
+          $process = Start-Process -FilePath $installer -ArgumentList @("/S", "/D=$installDir") -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Silent installer exited with code $($process.ExitCode)." }
+          $installedEntry = Join-Path $installDir "resources/dist/index.html"
+          if (!(Test-Path $installedEntry)) {
+            Get-ChildItem $installDir -Recurse -Force | Select-Object -First 80 FullName | Format-Table -AutoSize
+            throw "Installer did not install renderer entry at $installedEntry"
+          }
+          Write-Host "Verified installed renderer: $installedEntry"
       - uses: actions/upload-artifact@v4
         with:
           name: live-voice-forger-windows
