@@ -1,0 +1,28 @@
+{
+  "name": "Live Voice Forger",
+  "short_name": "Voice Forger",
+  "description": "A real-time multi-channel voice changer and audio effects studio.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#09090f",
+  "theme_color": "#09090f",
+  "categories": [
+    "music",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/voice-forger.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
