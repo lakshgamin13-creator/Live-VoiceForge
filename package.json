@@ -16,7 +16,7 @@
     "android:open": "cap open android",
     "ios:open": "cap open ios",
     "desktop:dir": "electron-builder --dir",
-    "desktop:win": "electron-builder --win nsis"
+    "desktop:win": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "com.livevoiceforger.desktop",
