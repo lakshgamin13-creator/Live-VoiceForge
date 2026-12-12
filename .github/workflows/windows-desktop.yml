@@ -22,6 +22,12 @@ jobs:
           VITE_BASE44_APP_BASE_URL: https://live-voice-forger-real-time-voice-changer.base44.app
           VITE_BASE44_SERVER_URL: https://base44.app
       - run: npm run desktop:win
+      - name: Verify packaged renderer entry
+        shell: pwsh
+        run: |
+          if (!(Test-Path "release/win-unpacked/resources/dist/index.html")) {
+            throw "Packaged renderer missing: resources/dist/index.html"
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: live-voice-forger-windows
