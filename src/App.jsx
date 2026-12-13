@@ -1,7 +1,13 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Route, Routes } from 'react-router-dom';
+
+// Electron loads the renderer from a local file path. BrowserRouter would treat
+// that filesystem path as an application route and render PageNotFound.
+// Use hash-based routing only for the desktop file:// build; keep normal URLs
+// for the web/PWA and native Capacitor builds.
+const Router = window.location.protocol === 'file:' ? HashRouter : BrowserRouter;
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
